@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo: Indicadores Previne Brasil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF6;
+        }
+        .indicator-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .indicator-btn.active {
+            background-color: #3B82F6;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .indicator-btn:hover:not(.active) {
+            background-color: #EBF3FF;
+            transform: translateY(-2px);
+        }
+        .content-card {
+            border-left: 4px solid;
+        }
+        .border-summary { border-color: #3B82F6; }
+        .border-steps { border-color: #22C55E; }
+        .border-errors { border-color: #EF4444; }
+    </style>
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: A single-page application with a top navigation grid of 7 buttons, one for each health indicator. Clicking a button dynamically displays the relevant information in a central content area below. This structure was chosen for its direct-access usability, allowing healthcare professionals to quickly find information for a specific indicator without scrolling. The content for each indicator is organized into three distinct, consistently styled cards: "Resumo", "Passo a Passo (Boas Práticas)", and "Erros Comuns", to create a clear information hierarchy and scannable layout. -->
+    <!-- Visualization & Content Choices: Since the source report is procedural, not quantitative, traditional charts are not used. The primary "visualization" is the information architecture itself. Key information is presented in structured cards using HTML and Tailwind CSS. Icons (Unicode characters) are used in navigation for quick recognition. Report Info: Indicator rules and steps. -> Goal: Inform and Guide. -> Presentation Method: Thematically organized cards with clear headings and lists. -> Interaction: User clicks a button to select an indicator, which updates the main content view. -> Justification: This interactive guide format is more efficient for quick reference than a linear document. -> Library/Method: Vanilla JavaScript for DOM manipulation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Guia Interativo: Indicadores Previne Brasil</h1>
+            <p class="mt-2 text-lg text-slate-600">Um guia de referência rápida para o registro correto no e-SUS PEC.</p>
+        </header>
+
+        <nav id="indicator-nav" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
+            <button data-target="indicator-1" class="indicator-btn active flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">🤰</span>
+                <span class="text-xs font-semibold">Pré-Natal (Consultas)</span>
+            </button>
+            <button data-target="indicator-2" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">🧪</span>
+                <span class="text-xs font-semibold">Pré-Natal (Exames)</span>
+            </button>
+            <button data-target="indicator-3" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">🔬</span>
+                <span class="text-xs font-semibold">Citopatológico</span>
+            </button>
+            <button data-target="indicator-4" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">💉</span>
+                <span class="text-xs font-semibold">Vacinação Infantil</span>
+            </button>
+            <button data-target="indicator-5" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">❤️</span>
+                <span class="text-xs font-semibold">Hipertensão</span>
+            </button>
+            <button data-target="indicator-6" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">🍬</span>
+                <span class="text-xs font-semibold">Diabetes</span>
+            </button>
+            <button data-target="indicator-7" class="indicator-btn flex flex-col items-center justify-center text-center p-3 bg-white rounded-lg shadow-sm border border-slate-200">
+                <span class="text-2xl mb-1">🦷</span>
+                <span class="text-xs font-semibold">Saúde Bucal (Gestante)</span>
+            </button>
+        </nav>
+
+        <main id="indicator-content">
+            
+            <!-- Indicator 1 Content -->
+            <div id="indicator-1" class="indicator-details space-y-6">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 1: Consultas de Pré-Natal</h2>
+                 <p class="text-slate-600">Este indicador foca na captação precoce e no acompanhamento adequado da gestante, medindo a proporção daquelas que realizaram no mínimo 6 consultas de pré-natal, com a primeira ocorrendo até a 12ª semana de gestação. Um acompanhamento correto é vital para a saúde da mãe e do bebê.</p>
+                <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Gestantes com cadastro individual e vinculadas a uma equipe de saúde.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Gestantes com no mínimo 6 consultas de pré-natal, sendo a 1ª até a 12ª semana de gestação.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Cadastro da Gestante:</strong> Ao confirmar a gravidez, acesse o prontuário, vá em <strong>"Problemas/Condições"</strong> e adicione <strong>"Gestante/Puérpera"</strong>.</li>
+                        <li><strong>Preenchimento da DUM:</strong> Informe a Data da Última Menstruação (DUM) corretamente para o cálculo automático e preciso da Idade Gestacional (IG).</li>
+                        <li><strong>Registro da Consulta (SOAP):</strong> No campo <strong>"Problema/Condição Avaliada"</strong>, selecione sempre o código <strong>"P01 - Pré-natal"</strong>. Este passo é crucial.</li>
+                    </ul>
+                </div>
+                <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Não registrar a condição "Gestante" no cadastro da paciente.</li>
+                        <li>Digitar a DUM incorretamente, afetando o cálculo da IG para a primeira consulta.</li>
+                        <li>Esquecer de selecionar o código "P01 - Pré-natal" durante o atendimento no SOAP.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 2 Content -->
+            <div id="indicator-2" class="indicator-details space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 2: Exames para Sífilis e HIV em Gestantes</h2>
+                <p class="text-slate-600">O objetivo deste indicador é garantir o rastreio de Infecções Sexualmente Transmissíveis (ISTs) que podem levar a complicações graves, como a transmissão vertical. A simples solicitação dos exames no sistema já é suficiente para a pontuação, incentivando a detecção e tratamento precoces.</p>
+                <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Gestantes com pré-natal iniciado na unidade de saúde.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Gestantes que tiveram o registro da <strong>solicitação</strong> de exames para sífilis e HIV.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Acesse o SOAP:</strong> Durante a consulta de pré-natal, na seção <strong>"Plano"</strong> do SOAP, clique na opção <strong>"Solicitação de Exames"</strong>.</li>
+                        <li><strong>Selecione os Exames:</strong> Busque e adicione "Teste rápido para Sífilis" (ou VDRL) e "Teste rápido para HIV" (ou Sorologia).</li>
+                        <li><strong>Confirmação:</strong> O indicador é validado pela simples <strong>solicitação</strong> no sistema, não sendo necessário aguardar ou registrar o resultado.</li>
+                    </ul>
+                </div>
+                 <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Realizar a solicitação apenas em papel, sem o devido registro no sistema e-SUS PEC.</li>
+                        <li>Digitar o nome dos exames em campo de texto livre, em vez de usar a ferramenta estruturada "Solicitação de Exames".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 3 Content -->
+            <div id="indicator-3" class="indicator-details space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 3: Coleta de Citopatológico</h2>
+                <p class="text-slate-600">Este indicador visa ampliar a cobertura do exame preventivo do câncer de colo de útero, uma das principais causas de morte por câncer entre mulheres. O registro correto do procedimento garante que o esforço da equipe de saúde seja devidamente contabilizado para a população-alvo.</p>
+                 <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Mulheres de 25 a 64 anos de idade, vinculadas à equipe de saúde.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Mulheres na faixa etária que tiveram o registro de coleta de citopatológico nos últimos 3 anos.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Local do Registro:</strong> O procedimento pode ser registrado na <strong>Ficha de Procedimentos</strong> ou diretamente no atendimento individual (SOAP).</li>
+                        <li><strong>Código do Procedimento:</strong> No campo "Procedimentos Realizados", insira o código <strong>0201020033 - EXAME CITOPATOLÓGICO CERVICO-UTERINO/MICROFLORA</strong>.</li>
+                        <li><strong>Verificação da Data:</strong> Assegure-se de que a data da coleta está correta, pois o sistema considera os últimos 36 meses.</li>
+                    </ul>
+                </div>
+                 <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Registrar o procedimento usando um código SIGTAP diferente do especificado.</li>
+                        <li>Realizar a coleta com a ficha de papel do laboratório, mas não registrar o procedimento no e-SUS PEC.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 4 Content -->
+            <div id="indicator-4" class="indicator-details space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 4: Vacinação de Crianças de 1 Ano</h2>
+                <p class="text-slate-600">A vacinação é uma das ações mais importantes da atenção primária. Este indicador monitora a cobertura do esquema vacinal primário completo (Pentavalente e Poliomielite) em crianças ao completarem um ano de vida, essencial para a prevenção de doenças imunopreveníveis.</p>
+                <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Crianças que completaram 12 meses de idade no quadrimestre avaliado.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Crianças com esquema vacinal primário completo: 3 doses da <strong>Pentavalente</strong> e 3 doses da <strong>Poliomielite (VIP)</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Local do Registro:</strong> Utilize a <strong>Ficha de Vacinação</strong> ou o módulo de <strong>"Vacinação"</strong> dentro do prontuário do cidadão.</li>
+                        <li><strong>Registro Completo:</strong> Preencha todos os campos para cada dose: imunobiológico, lote, data de aplicação e vacinador.</li>
+                        <li><strong>Verificação do Esquema:</strong> O sistema buscará o registro das 3 doses de "Penta" e 3 de "VIP" até a criança completar 12 meses.</li>
+                    </ul>
+                </div>
+                <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Atraso na digitação das fichas de vacinação, fazendo com que os dados não entrem no quadrimestre correto.</li>
+                        <li>Erro no registro do imunobiológico (ex: registrar DTP no lugar de Penta).</li>
+                        <li>Esquecer de registrar uma das doses no sistema, quebrando o esquema vacinal.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 5 Content -->
+            <div id="indicator-5" class="indicator-details space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 5: Acompanhamento de Hipertensão</h2>
+                <p class="text-slate-600">Este indicador mede a proporção de pessoas com hipertensão que são acompanhadas regularmente pela equipe de saúde. O registro da aferição da pressão arterial durante a consulta é a evidência de que o acompanhamento está sendo realizado, contribuindo para o controle da doença e prevenção de eventos cardiovasculares.</p>
+                <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Pessoas com 18+ anos, com diagnóstico de Hipertensão (CID I10) e cadastradas na equipe.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Pessoas do público-alvo com pelo menos uma consulta e aferição de PA registrada no semestre.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Cadastro da Condição:</strong> O cidadão deve ter o diagnóstico de <strong>"Hipertensão Arterial" (CID I10)</strong> na lista de <strong>"Problemas/Condições"</strong>.</li>
+                        <li><strong>Registro na Consulta (SOAP):</strong> Na seção <strong>"Objetivo"</strong>, preencha os campos estruturados de <strong>"Pressão Arterial"</strong> (sistólica e diastólica).</li>
+                        <li><strong>Tipo de Atendimento:</strong> O registro deve ser feito em um atendimento de consulta (médico ou enfermeiro). Aferições isoladas não são contabilizadas.</li>
+                    </ul>
+                </div>
+                <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Paciente não ter o diagnóstico de HAS (CID I10) cadastrado em sua lista de problemas.</li>
+                        <li>Aferir a pressão, mas não preencher os campos específicos de PA na seção "Objetivo" do SOAP.</li>
+                        <li>Registrar a PA em visita domiciliar, mas esquecer de lançar o dado no sistema posteriormente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 6 Content -->
+            <div id="indicator-6" class="indicator-details space-y-6 hidden">
+                 <h2 class="text-2xl font-bold text-slate-800">Indicador 6: Acompanhamento de Diabetes</h2>
+                <p class="text-slate-600">O acompanhamento de pessoas com diabetes é crucial para evitar complicações agudas e crônicas. Este indicador verifica se a equipe está solicitando o exame de Hemoglobina Glicada (HbA1c), que é o padrão-ouro para avaliar o controle glicêmico a longo prazo. A solicitação do exame reflete um cuidado proativo.</p>
+                <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Pessoas com 18+ anos, com diagnóstico de Diabetes (CID E10-E14) e cadastradas na equipe.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Pessoas do público-alvo que tiveram a <strong>solicitação</strong> de Hemoglobina Glicada (HbA1c) registrada no semestre.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Cadastro da Condição:</strong> O cidadão deve ter o diagnóstico de <strong>"Diabetes Mellitus"</strong> na lista de <strong>"Problemas/Condições"</strong>.</li>
+                        <li><strong>Solicitação do Exame (SOAP):</strong> Na seção <strong>"Plano"</strong>, utilize a ferramenta <strong>"Solicitação de Exames"</strong>.</li>
+                        <li><strong>Nome do Exame:</strong> Busque e selecione <strong>"DOSAGEM DE HEMOGLOBINA GLICADA (A1C)"</strong>. A pontuação é garantida pela solicitação.</li>
+                    </ul>
+                </div>
+                <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>Paciente não ter o diagnóstico de DM cadastrado em sua lista de problemas.</li>
+                        <li>Anotar o pedido de exame apenas no receituário, sem registrá-lo na ferramenta "Solicitação de Exames" do sistema.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Indicator 7 Content -->
+            <div id="indicator-7" class="indicator-details space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-slate-800">Indicador 7: Atendimento Odontológico a Gestantes</h2>
+                <p class="text-slate-600">A saúde bucal durante a gestação é fundamental para prevenir partos prematuros e outras complicações. Este indicador incentiva a integração entre as equipes de saúde da família e saúde bucal, garantindo que toda gestante receba avaliação e cuidado odontológico durante o pré-natal.</p>
+                 <div class="content-card border-summary bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-600">Resumo do Indicador</h3>
+                     <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Público-Alvo (Denominador)</h4>
+                            <p class="text-slate-700">Gestantes com pré-natal iniciado na unidade de saúde.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">O que é Medido (Numerador)</h4>
+                            <p class="text-slate-700">Gestantes que tiveram um atendimento odontológico registrado durante o período da gestação.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card border-steps bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-green-600">✅ Passo a Passo no e-SUS PEC</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li><strong>Condição Ativa:</strong> A paciente deve ter o registro de <strong>"Gestante/Puérpera"</strong> ativo em seu cadastro para ser identificada pelo sistema.</li>
+                        <li><strong>Registro Odontológico:</strong> O atendimento deve ser lançado na <strong>Ficha de Atendimento Odontológico Individual</strong>.</li>
+                        <li><strong>Campo Chave:</strong> No campo <strong>"Tipos de Atendimento"</strong>, é obrigatório marcar a opção <strong>"11 - Gestante"</strong>. É isso que vincula o atendimento ao indicador.</li>
+                    </ul>
+                </div>
+                <div class="content-card border-errors bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-red-600">❌ Erros Comuns a Evitar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-700">
+                        <li>A equipe de saúde bucal não saber da condição de gestante da paciente e, por isso, não marcar o campo correto.</li>
+                        <li>Realizar o atendimento, mas esquecer de marcar a opção "11 - Gestante" na ficha odontológica.</li>
+                        <li>A paciente não ter o cadastro de gestante ativo no sistema e-SUS PEC.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const navButtons = document.querySelectorAll('.indicator-btn');
+        const contentDivs = document.querySelectorAll('.indicator-details');
+
+        document.getElementById('indicator-nav').addEventListener('click', (e) => {
+            const button = e.target.closest('.indicator-btn');
+            if (!button) return;
+
+            const targetId = button.dataset.target;
+            
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            button.classList.add('active');
+
+            contentDivs.forEach(div => {
+                if (div.id === targetId) {
+                    div.classList.remove('hidden');
+                } else {
+                    div.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
